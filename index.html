@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kezia Martins — Especialista em DP Estratégico</title>
+<meta name="description" content="Coordenadora de Departamento Pessoal com 15 anos de experiência em folha de pagamento, eSocial e RH estratégico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0C1B2E;
+  --navy-mid: #122035;
+  --navy-light: #1A2D42;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-muted: rgba(201,168,76,0.15);
+  --white: #F5F0E8;
+  --white-dim: rgba(245,240,232,0.65);
+  --white-faint: rgba(245,240,232,0.12);
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--sans);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLL BAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 60px;
+  background: linear-gradient(to bottom, rgba(12,27,46,0.98) 0%, transparent 100%);
+  backdrop-filter: blur(8px);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex; gap: 40px; list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(26,45,66,0.8) 0%, transparent 70%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 50%, black, transparent);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 32px;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-eyebrow-line {
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.hero-eyebrow span {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(56px, 7vw, 96px);
+  font-weight: 300;
+  line-height: 0.95;
+  color: var(--white);
+  margin-bottom: 8px;
+  opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white-dim);
+  margin-bottom: 36px;
+  opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+
+.hero-desc {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--white-dim);
+  max-width: 520px;
+  margin-bottom: 48px;
+  opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
+}
+
+.hero-ctas {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 32px;
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+
+.btn-ghost:hover { border-color: var(--gold); background: var(--gold-muted); transform: translateY(-2px); }
+
+.hero-stats {
+  position: absolute;
+  right: 60px; bottom: 80px;
+  display: flex; flex-direction: column; gap: 32px;
+  opacity: 0; animation: fadeIn 1s 1s forwards;
+}
+
+.hero-stat { text-align: right; }
+
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 4px;
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 100px 60px; }
+
+.section-header {
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 64px;
+}
+
+.section-number {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+.section-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(to right, rgba(201,168,76,0.3), transparent);
+}
+
+/* ─── SOBRE ─── */
+.sobre { background: var(--navy-mid); }
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.sobre-text p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--white-dim);
+  margin-bottom: 20px;
+}
+
+.sobre-text p:first-child {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--white);
+  font-weight: 300;
+}
+
+.sobre-values { display: flex; flex-direction: column; gap: 28px; }
+
+.value-item {
+  border-left: 2px solid var(--gold-muted);
+  padding-left: 20px;
+  transition: border-color 0.25s;
+}
+
+.value-item:hover { border-left-color: var(--gold); }
+
+.value-title {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.value-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--white-dim);
+}
+
+/* ─── RESULTADOS ─── */
+.resultados-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 60px;
+}
+
+.resultado-card {
+  background: var(--navy-light);
+  padding: 48px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.resultado-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.4s;
+}
+
+.resultado-card:hover { transform: translateY(-4px); }
+.resultado-card:hover::before { height: 100%; }
+
+.resultado-num {
+  font-family: var(--serif);
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.resultado-unit {
+  font-size: 20px;
+  color: var(--gold-light);
+}
+
+.resultado-label {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--white-dim);
+  letter-spacing: 0.02em;
+}
+
+/* ─── EXPERIÊNCIA ─── */
+.experiencia { background: var(--navy-mid); }
+
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--white-faint);
+  transition: all 0.25s;
+}
+
+.exp-item:last-child { border-bottom: none; }
+.exp-item:hover { padding-left: 12px; }
+
+.exp-meta {}
+
+.exp-period {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.exp-company {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--white-dim);
+  margin-bottom: 4px;
+}
+
+.exp-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.exp-content {}
+
+.exp-role {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.exp-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--white-dim);
+  margin-bottom: 20px;
+}
+
+.exp-highlights {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.exp-highlight {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  background: var(--gold-muted);
+  color: var(--gold-light);
+  border-radius: 1px;
+}
+
+/* ─── COMPETÊNCIAS ─── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px;
+}
+
+.comp-col-title {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+}
+
+.comp-items { display: flex; flex-direction: column; gap: 16px; }
+
+.comp-item {}
+
+.comp-name {
+  display: flex; justify-content: space-between;
+  font-size: 13px;
+  color: var(--white);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.comp-bar-track {
+  height: 2px;
+  background: var(--white-faint);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.comp-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--gold), var(--gold-light));
+  border-radius: 1px;
+  transform-origin: left;
+  animation: growBar 1s ease-out forwards;
+  transform: scaleX(0);
+}
+
+@keyframes growBar {
+  to { transform: scaleX(1); }
+}
+
+.comp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.comp-tag {
+  font-size: 11px;
+  padding: 6px 14px;
+  border: 1px solid var(--white-faint);
+  color: var(--white-dim);
+  letter-spacing: 0.06em;
+  transition: all 0.2s;
+}
+
+.comp-tag:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ─── FORMAÇÃO ─── */
+.formacao { background: var(--navy-mid); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.form-card {
+  background: var(--navy-light);
+  padding: 36px 32px;
+}
+
+.form-year {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.form-degree {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.form-school {
+  font-size: 13px;
+  color: var(--white-dim);
+}
+
+/* ─── SERVIÇOS ─── */
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.servico-card {
+  padding: 40px 32px;
+  border: 1px solid var(--white-faint);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.servico-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.servico-card:hover { border-color: rgba(201,168,76,0.3); background: var(--gold-muted); }
+.servico-card:hover::after { transform: scaleX(1); }
+
+.servico-icon {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.servico-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.servico-desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--white-dim);
+}
+
+/* ─── CONTATO ─── */
+.contato {
+  background: var(--navy-light);
+  text-align: center;
+  padding: 120px 60px;
+}
+
+.contato-title {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.contato-title em { font-style: italic; color: var(--gold-light); }
+
+.contato-sub {
+  font-size: 15px;
+  color: var(--white-dim);
+  margin-bottom: 52px;
+  line-height: 1.7;
+}
+
+.contato-links {
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 60px;
+}
+
+.contato-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 28px;
+  border: 1px solid rgba(201,168,76,0.25);
+  color: var(--white-dim);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+
+.contato-link:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-muted); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--white-faint);
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.footer-name {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--white-dim);
+}
+
+.footer-note {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  section { padding: 72px 24px; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-stats { display: none; }
+  .sobre-grid { grid-template-columns: 1fr; gap: 48px; }
+  .resultados-grid { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 16px; }
+  .comp-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .servicos-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KM</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#competencias">Competências</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Rio de Janeiro · RH & DP Estratégico</span>
+    </div>
+    <h1 class="hero-name">Kezia<br><em>Martins</em></h1>
+    <p class="hero-title">Especialista em Departamento Pessoal Estratégico</p>
+    <p class="hero-desc">Transformo operações de DP em estruturas de governança que protegem a empresa, liberam o RH para estratégia e entregam resultados sustentáveis — com 15 anos de experiência em ambientes de alta complexidade.</p>
+    <div class="hero-ctas">
+      <a href="#resultados" class="btn-primary">Ver resultados →</a>
+      <a href="#contato" class="btn-ghost">Vamos conversar</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">15+</div>
+      <div class="hero-stat-label">Anos de experiência</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">2.5k</div>
+      <div class="hero-stat-label">Colaboradores gerenciados</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">R$40M</div>
+      <div class="hero-stat-label">Fluxo de caixa gerido</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Sobre <em>mim</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="sobre-grid">
+    <div class="sobre-text reveal">
+      <p>Sou especialista em transformar Departamentos Pessoais que apagam incêndio em áreas que antecipam riscos e entregam governança.</p>
+      <p>Nos últimos 15 anos, atuei em empresas de diferentes portes e setores — da administração de condomínios à saúde offshore — sempre com o mesmo foco: modernizar processos, garantir conformidade legal e reconectar o DP ao core do negócio.</p>
+      <p>Minha atuação vai além da folha de pagamento. Integro DP, RH, Financeiro e Fiscal para criar uma operação coesa, rastreável e escalável — que cresce com a empresa, não contra ela.</p>
+    </div>
+    <div class="sobre-values reveal">
+      <div class="value-item">
+        <div class="value-title">Governança antes de velocidade</div>
+        <div class="value-desc">Processo bem estruturado entrega mais rápido e com menos retrabalho. Construo antes de acelerar.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-title">Tecnologia a serviço das pessoas</div>
+        <div class="value-desc">Automatizo o que pode ser automatizado para que o time foque no que realmente importa: as pessoas.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-title">Compliance como vantagem competitiva</div>
+        <div class="value-desc">Empresa em conformidade cresce com segurança. Risco trabalhista é passivo que compromete o futuro.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-title">DP humano e estratégico</div>
+        <div class="value-desc">Acredito que respeitar quem faz a empresa funcionar é a base de qualquer resultado sustentável.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="resultados">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <h2 class="section-title"><em>Resultados</em> concretos</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="resultados-grid">
+    <div class="resultado-card reveal">
+      <div class="resultado-num">2.5<span class="resultado-unit">k</span></div>
+      <div class="resultado-label">Colaboradores com folha gerenciada com acurácia e conformidade legal</div>
+    </div>
+    <div class="resultado-card reveal">
+      <div class="resultado-num">R$40<span class="resultado-unit">M</span></div>
+      <div class="resultado-label">Fluxo de caixa mensal gerenciado com conciliação bancária e obrigações acessórias</div>
+    </div>
+    <div class="resultado-card reveal">
+      <div class="resultado-num">600<span class="resultado-unit">+</span></div>
+      <div class="resultado-label">Clientes atendidos com excelência em NPS na operação de DP</div>
+    </div>
+    <div class="resultado-card reveal">
+      <div class="resultado-num">100<span class="resultado-unit">%</span></div>
+      <div class="resultado-label">Das fases do eSocial implantadas e mantidas dentro do prazo legal</div>
+    </div>
+    <div class="resultado-card reveal">
+      <div class="resultado-num">15<span class="resultado-unit">+</span></div>
+      <div class="resultado-label">Anos liderando equipes multidisciplinares em ambientes de alta complexidade</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section class="experiencia" id="experiencia">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Trajetória <em>profissional</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Out 2025 — atual</div>
+        <div class="exp-company">BR MED</div>
+        <div class="exp-tag">Atual</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Coordenadora de Departamento Pessoal</div>
+        <div class="exp-desc">Gestão estratégica do DP em ambiente de saúde e offshore, com foco em governança corporativa, conformidade com regimes especiais de trabalho e múltiplas Convenções Coletivas em âmbito nacional. Definição e monitoramento de KPIs e SLAs, integração com RH, Financeiro e Contabilidade, e suporte à alta gestão em decisões estratégicas.</div>
+        <div class="exp-highlights">
+          <span class="exp-highlight">Saúde & Offshore</span>
+          <span class="exp-highlight">Múltiplas CCTs</span>
+          <span class="exp-highlight">KPIs & SLAs</span>
+          <span class="exp-highlight">Governança Corporativa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jun 2024 — atual</div>
+        <div class="exp-company">Sessão de Mentoria</div>
+        <div class="exp-tag">Voluntário</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Mentora & Coach de Carreira</div>
+        <div class="exp-desc">Desenvolvimento de profissionais de RH e DP com visão estratégica de gestão de pessoas, liderança e alta performance. Capacitação em processos de folha, admissões, rescisões e compliance com eSocial. Apoio a profissionais em transição de carreira.</div>
+        <div class="exp-highlights">
+          <span class="exp-highlight">Mentoria de Carreira</span>
+          <span class="exp-highlight">Liderança</span>
+          <span class="exp-highlight">Capacitação em DP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Set 2017 — Abr 2025</div>
+        <div class="exp-company">Conac Administradora</div>
+        <div class="exp-tag">7,5 anos</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Coordenadora de DP → Coordenadora Financeira</div>
+        <div class="exp-desc">Trajetória de analista a coordenadora financeira em 7,5 anos. Liderança de operação com 2.500 colaboradores e 600 clientes, gerenciamento de fluxo de caixa de R$ 40M mensais, implantação completa do eSocial, DCTFWeb e EFD-Reinf. Mapeamento e simplificação de processos com uso de fórmulas avançadas no Excel e Pipefy para fluxos operacionais, além de estruturação de KPIs estratégicos para a alta gestão.</div>
+        <div class="exp-highlights">
+          <span class="exp-highlight">2.500 colaboradores</span>
+          <span class="exp-highlight">R$40M/mês</span>
+          <span class="exp-highlight">eSocial completo</span>
+          <span class="exp-highlight">Mapeamento de Processos</span>
+          <span class="exp-highlight">Business Partner</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPETÊNCIAS -->
+<section id="competencias">
+  <div class="section-header reveal">
+    <span class="section-number">04</span>
+    <h2 class="section-title"><em>Competências</em> técnicas</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="comp-grid">
+    <div>
+      <div class="comp-col-title">Legislação & Compliance</div>
+      <div class="comp-items">
+        <div class="comp-item">
+          <div class="comp-name"><span>eSocial</span><span>Avançado</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:96%"></div></div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-name"><span>DCTFWeb & EFD-Reinf</span><span>Avançado</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:94%"></div></div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-name"><span>Folha de Pagamento</span><span>Avançado</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:98%"></div></div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-name"><span>Legislação Trabalhista & LGPD</span><span>Avançado</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-name"><span>Convenções Coletivas</span><span>Avançado</span></div>
+          <div class="comp-bar-track"><div class="comp-bar-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="comp-col-title">Sistemas & ERPs</div>
+      <div class="comp-tags reveal">
+        <span class="comp-tag">Alterdata</span>
+        <span class="comp-tag">Nasajon</span>
+        <span class="comp-tag">Domínio</span>
+        <span class="comp-tag">TOTVS</span>
+        <span class="comp-tag">Ahreas</span>
+        <span class="comp-tag">Fortes Tecnologia</span>
+        <span class="comp-tag">Feedz</span>
+        <span class="comp-tag">Pipefy</span>
+        <span class="comp-tag">Excel Avançado</span>
+        <span class="comp-tag">Power Point</span>
+      </div>
+      <div style="margin-top: 40px">
+        <div class="comp-col-title">Gestão & Liderança</div>
+        <div class="comp-tags reveal">
+          <span class="comp-tag">KPIs & SLAs</span>
+          <span class="comp-tag">Business Partner</span>
+          <span class="comp-tag">Gestão de Times</span>
+          <span class="comp-tag">1:1 & PDI</span>
+          <span class="comp-tag">Planejamento Estratégico</span>
+          <span class="comp-tag">Metodologias Ágeis</span>
+          <span class="comp-tag">Mapeamento &amp; Melhoria de Processos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section class="formacao" id="formacao">
+  <div class="section-header reveal">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Formação <em>acadêmica</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="form-grid">
+    <div class="form-card reveal">
+      <div class="form-year">2025 → 2026</div>
+      <div class="form-degree">MBA em Gestão de Projetos e Metodologias Ágeis</div>
+      <div class="form-school">Descomplica</div>
+    </div>
+    <div class="form-card reveal">
+      <div class="form-year">2024</div>
+      <div class="form-degree">MBA em Gestão Financeira</div>
+      <div class="form-school">Descomplica</div>
+    </div>
+    <div class="form-card reveal">
+      <div class="form-year">2014</div>
+      <div class="form-degree">Graduação em Gestão de Recursos Humanos</div>
+      <div class="form-school">Estácio de Sá</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header reveal">
+    <span class="section-number">06</span>
+    <h2 class="section-title">Como posso <em>ajudar</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <div class="servico-icon">⚖️</div>
+      <div class="servico-title">Compliance & Governança de DP</div>
+      <div class="servico-desc">Estruturação e auditoria de processos de DP para garantir conformidade com eSocial, DCTFWeb, EFD-Reinf e legislação trabalhista vigente.</div>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">📊</div>
+      <div class="servico-title">Gestão Estratégica de Folha</div>
+      <div class="servico-desc">Implantação, reestruturação e gestão de folhas de pagamento de grande volume com foco em acurácia, prazo e conformidade legal.</div>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">⚙️</div>
+      <div class="servico-title">Mapeamento &amp; Melhoria de Processos</div>
+      <div class="servico-desc">Mapeamento e diagnóstico de fluxos operacionais de DP. Identificação de gargalos e implementação de melhorias práticas — como fórmulas avançadas no Excel e automações simples via Pipefy — para ganho de eficiência sem complexidade técnica.</div>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">🎯</div>
+      <div class="servico-title">KPIs & Indicadores de RH</div>
+      <div class="servico-desc">Criação e monitoramento de indicadores estratégicos (turnover, absenteísmo, headcount) para embasar decisões da alta gestão.</div>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">👥</div>
+      <div class="servico-title">Liderança & Desenvolvimento de Times</div>
+      <div class="servico-desc">Estruturação de equipes de DP com cultura de responsabilidade, autonomia e foco em resultado, com PDI e avaliações 1:1.</div>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">🎓</div>
+      <div class="servico-title">Mentoria em Carreira de RH & DP</div>
+      <div class="servico-desc">Desenvolvimento de profissionais iniciantes e seniores com visão estratégica de gestão de pessoas e processos de DP.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <h2 class="contato-title reveal">Vamos <em>conversar?</em></h2>
+  <p class="contato-sub reveal">Estou aberta a conexões, projetos e oportunidades que façam sentido.<br>A melhor decisão começa com uma boa conversa.</p>
+  <div class="contato-links reveal">
+    <a href="mailto:kezia_gm@hotmail.com" class="contato-link">
+      <span>✉</span> kezia_gm@hotmail.com
+    </a>
+    <a href="tel:+5521982499789" class="contato-link">
+      <span>📞</span> (21) 98249-9789
+    </a>
+    <a href="https://linkedin.com/in/keziamartins" target="_blank" class="contato-link">
+      <span>in</span> linkedin.com/in/keziamartins
+    </a>
+  </div>
+  <a href="mailto:kezia_gm@hotmail.com" class="btn-primary reveal">Entrar em contato →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Kezia Martins — Especialista em DP Estratégico</span>
+  <span class="footer-note">Rio de Janeiro, Brasil</span>
+</footer>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+
+// Smooth active nav
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'var(--gold)' : '';
+  });
+});
+</script>
+</body>
+</html>
